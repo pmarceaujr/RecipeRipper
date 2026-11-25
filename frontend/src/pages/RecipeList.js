@@ -424,7 +424,7 @@ export default function RecipeList() {
       <header className="App-header">
         <div className="header-content">
 
-          <h1>🍳 The Recipe Ripper Database <span style={{ fontSize: ".27EM" }}>v:7.5.3 - 11-12-2026:11:51</span></h1> 
+          <h1>🍳 The Recipe Ripper Database <span style={{ fontSize: ".27EM" }}>v:7.5.4 - 11-25-2026:11:16</span></h1> 
           <button className="auth-button"
             onClick={isLoggedIn ? handleLogout : handleLogin}
         >

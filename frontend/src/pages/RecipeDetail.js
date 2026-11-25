@@ -154,7 +154,7 @@ const formattedDate = new Date(recipe.created_at).toLocaleString("en-US", {
           <button
             onClick={toggleWakeLock}
             title={isAwake ? "Allow screen to sleep" : "Keep screen awake"}
-            className={`wake-lock-button ${isAwake ? "awake" : ""}`}
+            className={`wake-lock-button-${isAwake ? "awake" : "sleep"}`}
           >
             {isAwake ? "☀️ Awake" : "🌙 Sleep"}
           </button>

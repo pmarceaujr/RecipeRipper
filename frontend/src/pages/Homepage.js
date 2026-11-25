@@ -15,8 +15,8 @@ export default function LandingPage() {
   return (
     <div className="landing-container">
       <div className="landing-content">
-        <h1>Welcome to The Recipe Ripper Database!</h1>
-        <p>Your personal place on the web to store, organize and search your favorite recipes.</p>
+        <h1 className="landing-h1">Welcome to The Recipe Ripper Database!</h1>
+        <p className="landing-P">Your personal place on the web to store, organize and search your favorite recipes.</p>
 
 
 

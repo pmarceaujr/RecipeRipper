@@ -414,7 +414,7 @@ button:disabled {
     background-color: #bdc3c7;
     cursor: not-allowed;
 }
-.wake-lock-button {
+.wake-lock-button-sleep {
     background-color: var(--butter);
     color: var(--dark-sage);
     border: none;
@@ -426,20 +426,31 @@ button:disabled {
     gap: 8px;
 }
 
+.wake-lock-button-awake {
+    background-color: var(--dark-sage);
+    color: var(--butter);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
 /* Hover */
-.wake-lock-button:hover {
+.wake-lock-button-sleep:hover {
     background-color: var(--dark-sage);
     color: var(--butter);
 }
 
 /* Keep dark sage when Sleep is active */
-.wake-lock-button.awake {
+.wake-lock-button-awake {
     background-color: var(--dark-sage);
     color: var(--butter);
 }
 
 /* Keep the active state dark sage on hover */
-.wake-lock-button.awake:hover {
+.wake-lock-button-awake:hover {
     background-color: var(--dark-sage);
 }
 
@@ -552,7 +563,7 @@ button:disabled {
     width: 100%;
     max-width: 1250px;
     min-width: 0;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     gap: 1rem;
     background: rgb(253, 253, 253);
