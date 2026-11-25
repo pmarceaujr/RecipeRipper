@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from "../api/axios";
 
@@ -9,6 +9,8 @@ function RecipeDetail() {
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [isAwake, setIsAwake] = useState(false);
+  const wakeLockRef = useRef(null);
 
   useEffect(() => {
     const fetchRecipe = async () => {
@@ -28,6 +30,89 @@ function RecipeDetail() {
   const handlePrint = () => {
     window.print();
   };  
+
+  // Request the screen wake lock
+  const enableWakeLock = useCallback(async () => {
+    if (!("wakeLock" in navigator)) {
+      alert("Screen wake lock is not supported by this browser.");
+      return;
+    }
+
+    try {
+      const wakeLock = await navigator.wakeLock.request("screen");
+
+      wakeLockRef.current = wakeLock;
+      setIsAwake(true);
+
+      wakeLock.addEventListener("release", () => {
+        wakeLockRef.current = null;
+        setIsAwake(false);
+      });
+
+    } catch (err) {
+      console.error("Unable to keep screen awake:", err);
+      setIsAwake(false);
+    }
+  }, []);
+
+  // Release the screen wake lock
+  const disableWakeLock = useCallback(async () => {
+    if (wakeLockRef.current) {
+      await wakeLockRef.current.release();
+      wakeLockRef.current = null;
+    }
+
+    setIsAwake(false);
+  }, []);
+
+  // Toggle wake lock
+  const toggleWakeLock = () => {
+    if (isAwake) {
+      disableWakeLock();
+    } else {
+      enableWakeLock();
+    }
+  };
+
+
+
+  // Reacquire the wake lock when the page becomes visible
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (
+        document.visibilityState === "visible" &&
+        isAwake &&
+        !wakeLockRef.current
+      ) {
+        enableWakeLock();
+      }
+    };
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    return () => {
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+    };
+  }, [isAwake, enableWakeLock]);
+
+  // Release the wake lock when the component unmounts
+  useEffect(() => {
+    return () => {
+      if (wakeLockRef.current) {
+        wakeLockRef.current.release().catch(console.error);
+        wakeLockRef.current = null;
+      }
+    };
+  }, []);
+
+
+
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
@@ -54,15 +139,35 @@ const formattedDate = new Date(recipe.created_at).toLocaleString("en-US", {
         gap: '1rem'
       }}>
         <h2 style={{ margin: 0 }}>{recipe.title}</h2>
-
-        {/* Print Button */}
-        <button
-          onClick={handlePrint}
-          title="Print this recipe"
-          className='print-button'
+        {/* Group the status and buttons together */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            flexWrap: 'wrap'
+          }}
         >
-          🖨️ Print
-        </button>
+          <p style={{ margin: 0 }}>Screen Status:</p>
+
+          {/* Keep Screen Awake Button */}
+          <button
+            onClick={toggleWakeLock}
+            title={isAwake ? "Allow screen to sleep" : "Keep screen awake"}
+            className={`wake-lock-button ${isAwake ? "awake" : ""}`}
+          >
+            {isAwake ? "☀️ Awake" : "🌙 Sleep"}
+          </button>
+
+          {/* Print Button */}
+          <button
+            onClick={handlePrint}
+            title="Print this recipe"
+            className="print-button"
+          >
+            🖨️ Print
+          </button>
+        </div>
       </div>
 
 
