@@ -35,13 +35,16 @@ git subtree push --prefix frontend heroku-frontend main
 
 UPDATES TO THE BACKEND
 
+- make edits
+- cd to root
 - git status
 - git branch
 - git add .
 - git commit -m "Comment"
-- cd to root
-- heroku login (email/Heroku4Me123Doll2026)
-    - if necessary: unset HEROKU_API_KEY
+- new bash script for heroku login and auth:
+    - run it by typing: heroku-login
+        - heroku login (email/Heroku4Me123Doll2026)
+            - if necessary: unset HEROKU_API_KEY
 - heroku git:remote -a recipe-ripper -r heroku-backend
 - git subtree push --prefix backend heroku-backend main
 - if login issues verify auth key in .netrc
@@ -62,8 +65,10 @@ UPDATES TO THE FRONEND
 - git branch
 - git add .
 - git commit -m "Comment"
-- heroku login (email/Heroku4Me123Doll2026)
-    - if necessary: unset HEROKU_API_KEY
+- new bash script for heroku login and auth:
+    - run it by typing: heroku-login
+        - heroku login (email/Heroku4Me123Doll2026)
+            - if necessary: unset HEROKU_API_KEY
 - heroku git:remote -a reciperipper-ui -r heroku-frontend
 - git subtree push --prefix frontend heroku-frontend main
 - if login issues verify auth key in .netrc
@@ -111,7 +116,7 @@ RENAME APPLICATION
 
 - heroku apps:rename reciperipper-ui -a reciperipper
 
-********\*\*********\*\*\*********\*\********* FROM PBM PROJECT ******\*\*\*\*******\*******\*\*\*\*******
+**\*\*\*\***\*\***\*\*\*\***\*\*\***\*\*\*\***\*\***\*\*\*\*** FROM PBM PROJECT **\*\***\*\*\*\***\*\***\***\*\***\*\*\*\***\*\***
 Full Upload:
 Verify version and app install
 BACKEND:
