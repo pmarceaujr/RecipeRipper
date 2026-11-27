@@ -35,19 +35,20 @@ git subtree push --prefix frontend heroku-frontend main
 
 UPDATES TO THE BACKEND
 
-- heroku login
-    - if necessary: unset HEROKU_API_KEY
 - git status
 - git branch
 - git add .
 - git commit -m "Comment"
 - cd to root
+- heroku login (email/Heroku4Me123Doll2026)
+    - if necessary: unset HEROKU_API_KEY
 - heroku git:remote -a recipe-ripper -r heroku-backend
+- git subtree push --prefix backend heroku-backend main
 - if login issues verify auth key in .netrc
 -       heroku auth:token
 -       nano ~/.netrc
 -       if tokens don't match. update the value in .netrc.  can also double chgeck value in _netrc
-- git subtree push --prefix backend heroku-backend main
+-         use arrows to move cursor manully delete the old value and then paste the new value
 
 UPDATES TO THE FRONEND
 
@@ -61,8 +62,15 @@ UPDATES TO THE FRONEND
 - git branch
 - git add .
 - git commit -m "Comment"
+- heroku login (email/Heroku4Me123Doll2026)
+    - if necessary: unset HEROKU_API_KEY
 - heroku git:remote -a reciperipper-ui -r heroku-frontend
 - git subtree push --prefix frontend heroku-frontend main
+- if login issues verify auth key in .netrc
+-       heroku auth:token
+-       nano ~/.netrc
+-       if tokens don't match. update the value in .netrc.  can also double chgeck value in _netrc
+-         use arrows to move cursor manully delete the old value and then paste the new value
 
 UPDATE SQL MODELS
 
@@ -103,7 +111,7 @@ RENAME APPLICATION
 
 - heroku apps:rename reciperipper-ui -a reciperipper
 
-******************\*\*\******************* FROM PBM PROJECT ****************\*****************
+********\*\*********\*\*\*********\*\********* FROM PBM PROJECT ******\*\*\*\*******\*******\*\*\*\*******
 Full Upload:
 Verify version and app install
 BACKEND:

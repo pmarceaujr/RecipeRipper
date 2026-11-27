@@ -14,7 +14,7 @@ export default function InactivityHandler({ children }) {
       timeout = setTimeout(() => {
         logout();               // clear token + state
         navigate("/login");     // force UI reset
-      }, 15 * 60 * 1000);       // 15 minutes inactivity
+      }, 60 * 60 * 1000);       // 60 minutes inactivity
     };
 
     // Activity listeners
