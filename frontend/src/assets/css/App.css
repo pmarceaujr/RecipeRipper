@@ -111,7 +111,7 @@
 .container {
     background: var(--butter);
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     /* Side-by-side by default */
     gap: 32px;
     padding: 24px;
@@ -125,16 +125,18 @@
 
 .left,
 .right {
-    flex: 1;
+    /* flex: 1; */
     min-width: 0;
     /* Prevent overflow issues */
-    background-color: #f0f0f0;
-    padding: 20px;
-    flex: 1;
-    /* Makes them equal width; adjust as needed */
+    /* background-color: var(--white); */
+    padding: 0px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    /* height: 10px; */
 }
 
-.left {
+/* .left {
     max-width: 33%;
     background: var(--white);
 }
@@ -142,7 +144,7 @@
 .right {
     flex: 2;
     background-color: var(--white);
-}
+} */
 
 .edit-container {
     max-width: 100%;
@@ -200,17 +202,83 @@
     border-radius: 4px;
     font-size: 1em;
 }
+
+/* Add Recipe header */
+.add-recipe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.add-recipe-header h2 {
+    margin: 0;
+}
+
+/* Show / Hide button */
+/* .toggle-add-recipe {
+    background: var(--butter);
+    color: var(--dark-sage);
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-add-recipe:hover {
+    opacity: 0.85;
+} */
+
+/* Add recipe section content */
+.add-recipe-content {
+    margin-top: 1.25rem;
+}
+
+/* Radio button selector */
+.recipe-import-selector {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.recipe-import-selector label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.recipe-import-selector input[type="radio"] {
+    accent-color: var(--dark-sage);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
 .add-recipe-section {
-    background: white;
-    padding: 30px;
+    background: var(--white);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 10px 5px 10px;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    margin-bottom: 40px;
+    /* margin-bottom: 40px; */
 }
 
 .add-recipe-section h2 {
     margin-top: 0;
     color: #2c3e50;
+}
+
+/* Selected file */
+.selected-file {
+    margin-top: 1rem;
 }
 
 .upload-option {
@@ -391,6 +459,30 @@ button:disabled {
     cursor: not-allowed;
 }
 
+.toggle-add-recipe {
+    background: var(--butter);
+    color: var(--dark-sage);
+    width: 150px;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+.toggle-add-recipe:hover:not(:disabled) {
+    background-color: var(--dark-sage);
+    color: var(--butter);
+    font-weight: 600;
+}
+
+.toggle-add-recipe:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
 .print-button {
     /* padding: 8px; */
     background-color: var(--butter);
@@ -443,15 +535,14 @@ button:disabled {
     color: var(--butter);
 }
 
-/* Keep dark sage when Sleep is active */
-.wake-lock-button-awake {
-    background-color: var(--dark-sage);
-    color: var(--butter);
-}
-
 /* Keep the active state dark sage on hover */
 .wake-lock-button-awake:hover {
-    background-color: var(--dark-sage);
+    background-color: var(--butter);
+}
+
+.cook-mode-icon {
+    font-size: 1.3rem;
+    line-height: 1;
 }
 
 .edit-button {
@@ -554,14 +645,16 @@ button:disabled {
 
 .recipes-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(650px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .recipe-card {
     display: flex;
     width: 100%;
-    max-width: 1250px;
+    /* max-width: 1250px; */
     min-width: 0;
     flex-direction: row;
     align-items: center;
@@ -569,6 +662,10 @@ button:disabled {
     background: rgb(253, 253, 253);
     padding: 0px;
     padding-left: 10px;
+    margin:
+        5px,
+        0px,
+        5px 0px;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     transition:
@@ -605,6 +702,7 @@ button:disabled {
 .recipe-actions {
     display: flex;
     margin-left: auto;
+    margin-right: 5px;
     gap: 8px;
     align-items: center;
 }
@@ -684,6 +782,17 @@ button:disabled {
     border-radius: 4px;
     cursor: pointer;
 }
+.page-nav-btn {
+    background-color: var(--sage);
+    /* color: var(--butter); */
+    /* width: 30px;
+    height: 30px;
+    margin: 0 4px;
+    padding: 2px 2px;
+    border: none;
+    border-radius: 4px; */
+    cursor: pointer;
+}
 .recipe-category {
     color: #7f8c8d;
     font-size: 0.9em;
@@ -713,9 +822,11 @@ button:disabled {
 }
 
 .recipe-section {
-    margin-top: 20px;
-    margin-left: 20px;
+    margin-top: 0px;
+    margin-left: 10px;
     margin-right: 20px;
+    /* width: 100%; */
+    box-sizing: border-box;
 }
 
 .recipe-section h4 {
@@ -747,6 +858,22 @@ button:disabled {
 
     .App-header h1 {
         font-size: 1.8em;
+    }
+}
+
+@media (max-width: 600px) {
+    .add-recipe-section {
+        padding: 1rem;
+    }
+
+    .recipe-import-selector {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .add-recipe-header {
+        align-items: flex-start;
     }
 }
 

@@ -148,15 +148,25 @@ const formattedDate = new Date(recipe.created_at).toLocaleString("en-US", {
             flexWrap: 'wrap'
           }}
         >
-          <p style={{ margin: 0 }}>Screen Status:</p>
+          <p style={{ margin: 0 }}>Cook Mode:</p>
 
           {/* Keep Screen Awake Button */}
           <button
             onClick={toggleWakeLock}
             title={isAwake ? "Allow screen to sleep" : "Keep screen awake"}
-            className={`wake-lock-button-${isAwake ? "awake" : "sleep"}`}
+            className={`wake-lock-button-${isAwake ? "awake" : "sleeple"}`}
           >
-            {isAwake ? "☀️ Awake" : "🌙 Sleep"}
+              {isAwake ? (
+                <>
+                  <span className="cook-mode-icon">🍽️</span>
+                  Cook
+                </>
+              ) : (
+                <>
+                  <span className="cook-mode-icon">🌙</span>
+                  Sleep
+                </>
+              )}
           </button>
 
           {/* Print Button */}
