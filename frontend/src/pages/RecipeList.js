@@ -22,6 +22,7 @@ export default function RecipeList() {
   const [selectedFile, setSelectedFile] = useState(null);
   const { logout, isLoggedIn } = useAuth();
   const navigate = useNavigate();
+
   // Search filter states
   const [searchCategory, setSearchCategory] = useState("");
   const [searchValue, setSearchValue] = useState("");
@@ -30,6 +31,10 @@ export default function RecipeList() {
   const [courseValues, setCourseValues] = useState([]);
   const [cuisineValues, setCuisineValues] = useState([]);
   const [primaryValues, setPrimaryValues] = useState([]);
+
+  //Recipe Upload Controls
+  const [showAddRecipe, setShowAddRecipe] = useState(false);
+  const [addRecipeMethod, setAddRecipeMethod] = useState("url");
 
   // Pagination logic
   const [recipesPerPage, setRecipesPerPage] = useState(() => {
@@ -155,20 +160,21 @@ export default function RecipeList() {
 
 
 
-  useEffect(() => {
-    const loadValues = async () => {
-      const [courses, cuisines, primary] = await Promise.all([
-        api.get("/api/recipe-values?type=course").then(r => r.data),
-        api.get("/api/recipe-values?type=cuisine").then(r => r.data),
-        api.get("/api/recipe-values?type=primary_ingredient").then(r => r.data)
-      ]);
-      setCourseValues(courses);
-      setCuisineValues(cuisines);
-      setPrimaryValues(primary);
-    };
+  // useEffect(() => {
+  //   const loadValues = async () => {
+  //     const [courses, cuisines, primary] = await Promise.all([
+  //       api.get("/api/recipe-values?type=course").then(r => r.data),
+  //       api.get("/api/recipe-values?type=cuisine").then(r => r.data),
+  //       api.get("/api/recipe-values?type=primary_ingredient").then(r => r.data)
+  //     ]);
+  //     setCourseValues(courses);
+  //     setCuisineValues(cuisines);
+  //     setPrimaryValues(primary);
+  //   };
 
-    loadValues();
-  }, []);
+  //   loadValues();
+  // }, []);
+
 
   const goToPage = (page) => {
     if (page >= 1 && page <= totalPages) {
@@ -424,7 +430,7 @@ export default function RecipeList() {
       <header className="App-header">
         <div className="header-content">
 
-          <h1>🍳 The Recipe Ripper Database <span style={{ fontSize: ".27EM" }}>v:7.5.4 - 11-25-2026:11:16</span></h1> 
+          <h1>🍳 The Recipe Ripper <span style={{ fontSize: ".27EM" }}>v:7.5.5 - 11-29-2026:12:00</span></h1> 
           <button className="auth-button"
             onClick={isLoggedIn ? handleLogout : handleLogin}
         >
@@ -435,7 +441,132 @@ export default function RecipeList() {
 
       <div className="container">
         {/* LEFT SIDE */}
-        <div className="left">
+
+
+{/* ADD RECIPE SECTION */}
+<div className="left">
+  <div className="add-recipe-section">
+
+    {/* Section Header and Show/Hide Button */}
+    <div className="add-recipe-header">
+      <h2>Add New Recipe</h2>
+
+      <button
+        type="button"
+        className="toggle-add-recipe"
+        onClick={() => setShowAddRecipe(prev => !prev)}
+        aria-expanded={showAddRecipe}
+      >
+        {showAddRecipe ? "Hide ▲" : "Add Recipe ▼"}
+      </button>
+    </div>
+
+    {/* Import Options */}
+    {showAddRecipe && (
+      <div className="add-recipe-content">
+
+        {/* Import Method Selector */}
+        <div className="recipe-import-selector">
+          <label>
+            <input
+              type="radio"
+              name="addRecipeMethod"
+              value="file"
+              checked={addRecipeMethod === "file"}
+              onChange={() => setAddRecipeMethod("file")}
+            />
+            Add from File
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="addRecipeMethod"
+              value="url"
+              checked={addRecipeMethod === "url"}
+              onChange={() => setAddRecipeMethod("url")}
+            />
+            Add from Web Page
+          </label>
+        </div>
+
+        {uploadError && (
+          <div className="error-message">
+            {uploadError}
+          </div>
+        )}
+
+        {/* FILE IMPORT */}
+        {addRecipeMethod === "file" && (
+          <div className="upload-option">
+
+            <p className="file-info">
+              Supports: TXT, PDF, JPG, PNG
+            </p>
+
+            <input
+              id="fileInput"
+              type="file"
+              onChange={handleFileChange}
+              accept=".txt,.pdf,.jpg,.jpeg,.png"
+              disabled={loading}
+            />
+
+            {selectedFile && (
+              <div className="selected-file">
+                <p>Selected: {selectedFile.name}</p>
+
+                <button
+                  type="button"
+                  style={{ width: "165px" }}
+                  onClick={handleFileUpload}
+                  disabled={loading}
+                >
+                  {loading ? "Processing..." : "Upload & Parse"}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* WEB PAGE IMPORT */}
+        {addRecipeMethod === "url" && (
+          <div className="upload-option">
+
+            <p>
+              By importing a recipe, you confirm this
+              content is for your personal use only.
+            </p>
+
+            <form onSubmit={handleUrlSubmit}>
+              <input
+                type="url"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://example.com/recipe"
+                disabled={loading}
+                required
+              />
+
+              <button
+                type="submit"
+                style={{ width: "135px" }}
+                disabled={loading}
+              >
+                {loading ? "Processing..." : "Add Recipe"}
+              </button>
+            </form>
+          </div>
+        )}
+
+      </div>
+    )}
+  </div>
+</div>
+
+
+
+        {/* <div className="left">
           <div className="add-recipe-section">
             <h2>Add New Recipe</h2>
 
@@ -443,7 +574,7 @@ export default function RecipeList() {
             {/* {message && !error && <div className="status-message">{message}</div>} */}
 
             {/* File Upload */}
-            <div className="upload-option">
+            {/* <div className="upload-option">
               <h3>📁 Upload File</h3>
               <p className="file-info">Supports: TXT, PDF, JPG, PNG</p>
 
@@ -466,7 +597,7 @@ export default function RecipeList() {
             </div>
 
             {/* URL Input */}
-            <div className="upload-option">
+            {/* <div className="upload-option">
               <h3>🔗 Add from URL</h3>
               <p>By importing a recipe, you confirm this content is for your personal use only.</p>
 
@@ -486,7 +617,8 @@ export default function RecipeList() {
               </form>
             </div>
           </div>
-        </div>
+        </div> */} 
+        {/* */} 
 
         {/* RIGHT SIDE */}
         <div className="right">
@@ -665,9 +797,10 @@ export default function RecipeList() {
               {totalPages > 1 && (
                 <div className="pagination" style={{ marginTop: '2rem', textAlign: 'center' }}>
                   <button
+                    className="page-nav-btn"
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    style={{ margin: '0 8px', padding: '8px 16px' }}
+                    style={{ margin: '0 8px', padding: '8px 16px'}}
                   >
                     Previous
                   </button>
@@ -686,9 +819,10 @@ export default function RecipeList() {
                   ))}
 
                   <button
+                    className="page-nav-btn"
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    style={{ margin: '0 8px', padding: '8px 16px' }}
+                    style={{ margin: '0 8px', padding: '8px 16px'}}
                   >
                     Next
                   </button>
