@@ -1,3 +1,11 @@
+/* =========================================================
+   Recipe Ripper - Main Stylesheet
+   Organized by: theme, layout, forms, recipe pages, controls,
+   recipe cards, responsive layouts, and printing.
+========================================================= */
+
+/* ---------- Theme ---------- */
+
 :root {
     --sage: #9caf88;
     --dark-sage: #4a5e35;
@@ -5,16 +13,25 @@
     --white: #ffffff;
     --gray: #f4f4f4;
     --black: #000000;
+    --border-color: #dddddd;
+    --text-heading: #2c3e50;
+    --text-muted: #7f8c8d;
+    --button-disabled: #bdc3c7;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 .App {
     min-height: 100vh;
     background: var(--butter);
 }
+
 .App-header {
     max-width: 100%;
-    background-color: var(--sage);
     padding: 20px;
+    background-color: var(--sage);
     color: var(--butter);
     text-align: center;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -25,40 +42,68 @@
     font-size: 2.5em;
 }
 
-/* Desktop default */
 .header-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* pushes button to right */
     max-width: 100%;
     margin: 0 auto;
 }
 
-/* Button */
-/* .auth-button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.9rem;
-} */
-.container-login {
+/* ---------- General page layouts ---------- */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
     max-width: 100%;
-    /* min-height: 100vh; */
-    padding: 24px;
-    justify-content: center;
-    align-items: center;
+    margin: 10px auto;
+    padding: 20px;
+    background: var(--butter);
+}
+
+.left,
+.right {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+}
+
+.edit-container {
+    display: flex;
+    max-width: 100%;
+    background-color: var(--sage);
+}
+
+.edit-left,
+.edit-right {
+    flex: 1;
+    background-color: var(--sage);
+}
+
+.edit-left {
+    max-width: 50%;
+}
+
+/* ---------- Login ---------- */
+
+.container-login {
     display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 24px;
 }
 
 .login-logo {
-    max-width: 33%;
-    flex: 1;
     display: flex;
-    margin-bottom: 24px;
+    flex: 1;
     justify-content: center;
+    max-width: 33%;
+    margin-bottom: 24px;
     text-align: center;
 }
 
@@ -68,12 +113,12 @@
     height: auto;
 }
 
-/* .login-form {
-  max-width: 750px;
-  width: 100%;                
+.login-div {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
 }
 
-*/
 .login-form {
     flex: 1;
     width: 100%;
@@ -82,109 +127,8 @@
     border-radius: 12px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
-.login-div {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-}
 
-.login-label {
-    display: inline-block;
-    width: 200px;
-    padding-left: 5px;
-    margin-right: 5px;
-    margin-bottom: 2px;
-    font-size: 1em;
-    font-weight: 650;
-}
-
-.login-input-text {
-    width: 60%;
-    padding-left: 5px;
-    margin-right: 25px;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 1em;
-}
-
-.container {
-    background: var(--butter);
-    display: flex;
-    flex-direction: column;
-    /* Side-by-side by default */
-    gap: 32px;
-    padding: 24px;
-    max-width: 1400px;
-    margin: 0 auto;
-    max-width: 100%;
-    margin: 10px;
-    padding: 20px;
-    display: flex;
-}
-
-.left,
-.right {
-    /* flex: 1; */
-    min-width: 0;
-    /* Prevent overflow issues */
-    /* background-color: var(--white); */
-    padding: 0px;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-    /* height: 10px; */
-}
-
-/* .left {
-    max-width: 33%;
-    background: var(--white);
-}
-
-.right {
-    flex: 2;
-    background-color: var(--white);
-} */
-
-.edit-container {
-    max-width: 100%;
-    background-color: var(--sage);
-    display: flex;
-}
-
-.edit-left,
-.edit-right {
-    background-color: #f0f0f0;
-    /* padding: 20px; */
-    flex: 1;
-    /* Makes them equal width; adjust as needed */
-}
-
-.edit-left {
-    max-width: 50%;
-    background-color: var(--sage);
-}
-
-.edit-right {
-    background-color: var(--sage);
-}
-
-.recipe-detail {
-    /* max-width: 1200px; */
-    margin: 0 auto;
-    padding-left: 50px;
-    padding-right: 50px;
-    padding-top: 20px;
-    padding-bottom: 50px;
-    color: var(--black);
-    background-color: var(--sage);
-}
-
-.detail-p {
-    margin-top: 5px;
-    margin-bottom: 5px;
-}
-
+.login-label,
 .recipe-edit-label {
     display: inline-block;
     width: 200px;
@@ -194,55 +138,199 @@
     font-weight: 650;
 }
 
+.login-label {
+    margin-bottom: 2px;
+}
+
+.login-input-text,
 .recipe-edit-input-text {
     width: 60%;
     padding-left: 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
 
-/* Add Recipe header */
+.login-input-text {
+    margin-bottom: 20px;
+}
+
+/* ---------- Recipe detail page ---------- */
+
+.recipe-detail {
+    margin: 0 auto;
+    padding: 20px 50px 50px;
+    color: var(--black);
+    background-color: var(--sage);
+    font-size: 1rem;
+}
+
+.recipe-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.recipe-detail-header h2 {
+    margin: 0;
+}
+
+.recipe-detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.recipe-detail-spacer {
+    display: inline-block;
+    margin-left: 25px;
+}
+
+.detail-p {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* Recipe detail sections */
+
+.recipe-section {
+    box-sizing: border-box;
+    margin: 15px 10px 0 5px;
+}
+
+.recipe-section h3 {
+    margin-bottom: 0.75rem;
+}
+
+.recipe-section h4 {
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    color: #34495e;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.recipe-section ul,
+.recipe-section ol {
+    margin: 0;
+    padding-left: 25px;
+}
+
+.recipe-section li {
+    margin: 8px 0;
+    line-height: 1;
+}
+
+/* Standard ingredient and direction lists */
+
+.recipe-ingredients,
+.recipe-directions {
+    padding-left: 2rem;
+}
+
+.recipe-ingredients li,
+.recipe-directions li {
+    margin-bottom: 0.5rem;
+}
+
+/* Cook Mode checklist */
+
+.recipe-detail.cook-mode {
+    --cook-mode-font-size: 1.15rem;
+}
+
+.recipe-detail.cook-mode .recipe-ingredients,
+.recipe-detail.cook-mode .recipe-directions {
+    padding-left: 0;
+}
+
+.recipe-detail.cook-mode .recipe-ingredients li,
+.recipe-detail.cook-mode .recipe-directions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    /* margin-bottom: 1rem; */
+    /* padding: 0.5rem 0; */
+    list-style: none;
+    /* font-size: var(--cook-mode-font-size); */
+    line-height: 1;
+}
+
+.cook-mode-checkbox {
+    flex: 0 0 auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0rem 0 0;
+    accent-color: var(--dark-sage);
+    cursor: pointer;
+}
+
+.recipe-detail.cook-mode .recipe-directions {
+    counter-reset: cook-step;
+}
+
+.recipe-detail.cook-mode .recipe-directions li {
+    counter-increment: cook-step;
+}
+
+.recipe-detail.cook-mode .recipe-directions li::before {
+    content: counter(cook-step) ".";
+    flex: 0 0 auto;
+    min-width: 1.5rem;
+    color: var(--dark-sage);
+    font-weight: 600;
+}
+
+.recipe-item-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.recipe-item-completed {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+/* ---------- Add recipe section ---------- */
+
 .add-recipe-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
+    justify-content: space-between;
     flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .add-recipe-header h2 {
     margin: 0;
 }
 
-/* Show / Hide button */
-/* .toggle-add-recipe {
-    background: var(--butter);
-    color: var(--dark-sage);
-    border: none;
-    border-radius: 999px;
-    padding: 0.6rem 1.2rem;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.toggle-add-recipe:hover {
-    opacity: 0.85;
-} */
-
-/* Add recipe section content */
 .add-recipe-content {
     margin-top: 1.25rem;
 }
 
-/* Radio button selector */
+.add-recipe-section {
+    width: 100%;
+    padding: 5px 10px;
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.add-recipe-section h2 {
+    margin-top: 0;
+    color: var(--text-heading);
+}
+
 .recipe-import-selector {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
     flex-wrap: wrap;
+    gap: 1.5rem;
     margin-bottom: 1.25rem;
 }
 
@@ -255,28 +343,12 @@
 }
 
 .recipe-import-selector input[type="radio"] {
-    accent-color: var(--dark-sage);
     width: 18px;
     height: 18px;
+    accent-color: var(--dark-sage);
     cursor: pointer;
 }
 
-.add-recipe-section {
-    background: var(--white);
-    width: 100%;
-    box-sizing: border-box;
-    padding: 5px 10px 5px 10px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    /* margin-bottom: 40px; */
-}
-
-.add-recipe-section h2 {
-    margin-top: 0;
-    color: #2c3e50;
-}
-
-/* Selected file */
 .selected-file {
     margin-top: 1rem;
 }
@@ -284,7 +356,7 @@
 .upload-option {
     margin: 20px 0;
     padding: 20px;
-    border: 2px dashed #ddd;
+    border: 2px dashed var(--border-color);
     border-radius: 8px;
 }
 
@@ -298,52 +370,53 @@ input[type="url"] {
     width: 95%;
     padding: 8px;
     margin: 10px 0;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1.2em;
 }
 
-.ingredient-table {
-    width: 100%;
-    max-width: 600px;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
+/* ---------- Recipe edit tables and fields ---------- */
 
-.directions-table {
-    width: 100%;
-    max-width: 750px;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
-
+.ingredient-table,
+.directions-table,
 .comments-table {
     width: 100%;
-    max-width: 750px;
     table-layout: fixed;
     border-collapse: collapse;
+}
+
+.ingredient-table {
+    max-width: 600px;
+}
+
+.directions-table,
+.comments-table {
+    max-width: 750px;
 }
 
 .direction-instruction-th-td {
     width: 650px;
-    padding: 1px 10px 1px 0px;
+    padding: 1px 10px 1px 0;
 }
 
 .direction-step-th-td {
     width: 50px;
-    padding: 1px 10px 1px 0px;
+    padding: 1px 10px 1px 0;
 }
 
-.direction-delete-th-td {
+.direction-delete-th-td,
+.comment-delete-th-td,
+.ingredient-delete-th-td {
     width: 50px;
-    padding: 1px 10px 1px 10px;
+    padding: 1px 10px;
     text-align: center;
 }
+
 .directions-input-step {
     width: 40px;
     padding-left: 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
@@ -352,76 +425,62 @@ input[type="url"] {
     width: min(100%, 650px);
     padding-left: 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
 
 .comment-th-td {
     width: 700px;
-    padding: 1px 10px 1px 0px;
-}
-
-.comment-delete-th-td {
-    width: 50px;
-    padding: 1px 10px 1px 10px;
-    text-align: center;
+    padding: 1px 10px 1px 0;
 }
 
 .comments-input-text {
-    width: 685px;
+    width: min(100%, 685px);
     padding-left: 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
 
 .ingredient-row {
     display: flex;
-    box-sizing: border-box;
     flex-wrap: nowrap;
     width: 100%;
     max-width: 600px;
-    margin: 25;
+    margin: 25px 0;
 }
 
 .ingredients-input-item {
     width: min(100%, 400px);
-    padding-left: 5px;
-    padding-right: 0;
+    padding: 0 0 0 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
 
 .ingredient-item-th-td {
     width: 400px;
-    padding: 1px 10px 1px 0px;
+    padding: 1px 10px 1px 0;
 }
 
 .ingredient-qty-th-td {
     width: 60px;
-    padding: 1px 10px 1px 10px;
+    padding: 1px 10px;
 }
 
 .ingredient-unit-th-td {
     width: 80px;
-    padding: 1px 10px 1px 10px;
-}
-
-.ingredient-delete-th-td {
-    width: 50px;
-    padding: 1px 10px 1px10px;
-    text-align: center;
+    padding: 1px 10px;
 }
 
 .ingredients-input-qty {
     width: min(100%, 60px);
     padding-left: 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
@@ -430,114 +489,104 @@ input[type="url"] {
     width: min(100%, 150px);
     padding-left: 5px;
     margin-right: 25px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 1em;
 }
 
+/* ---------- Buttons ---------- */
+
 button {
+    width: 125px;
+    padding: 0.6rem 1.2rem;
     background: var(--butter);
     color: var(--dark-sage);
-    width: 125px;
-    font-weight: 600;
-    padding: 0.6rem 1.2rem;
     border: none;
     border-radius: 999px;
-    cursor: pointer;
     font-size: 1em;
-    transition: background-color 0.3s;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.3s,
+        color 0.3s;
 }
 
 button:hover:not(:disabled) {
     background-color: var(--dark-sage);
     color: var(--butter);
-    font-weight: 600;
 }
 
 button:disabled {
-    background-color: #bdc3c7;
+    background-color: var(--button-disabled);
     cursor: not-allowed;
 }
 
 .toggle-add-recipe {
-    background: var(--butter);
-    color: var(--dark-sage);
     width: 150px;
-    font-weight: 600;
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
+}
+
+.add-button {
+    width: 160px;
+    padding: 5px;
+    margin-top: 20px;
+}
+
+.save-button {
+    width: 150px;
+    padding: 5px;
+    margin-top: 20px;
+}
+
+.edit-button {
+    padding: 3px;
+    color: var(--white);
+    background-color: var(--white);
+    border-radius: 4px;
     font-size: 1em;
-    transition: background-color 0.3s;
 }
 
-.toggle-add-recipe:hover:not(:disabled) {
-    background-color: var(--dark-sage);
-    color: var(--butter);
-    font-weight: 600;
+.edit-button:hover:not(:disabled) {
+    background-color: #2980b9;
 }
 
-.toggle-add-recipe:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-}
-
-.print-button {
-    /* padding: 8px; */
-    background-color: var(--butter);
-    color: var(--dark-sage);
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 1rem;
+.print-button,
+.wake-lock-button {
     display: flex;
     align-items: center;
     gap: 8px;
+    width: auto;
+    font-size: 1rem;
+}
+
+.print-button {
+    background-color: var(--butter);
+    color: var(--dark-sage);
 }
 
 .print-button:hover:not(:disabled) {
     background-color: var(--dark-sage);
     color: var(--butter);
-    font-weight: 600;
 }
 
-.print-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-}
 .wake-lock-button-sleep {
     background-color: var(--butter);
     color: var(--dark-sage);
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+}
+
+.wake-lock-button-sleep:hover:not(:disabled) {
+    background-color: var(--dark-sage);
+    color: var(--butter);
 }
 
 .wake-lock-button-awake {
     background-color: var(--dark-sage);
     color: var(--butter);
-    border: none;
-    border-radius: 999px;
-    cursor: pointer;
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-/* Hover */
-.wake-lock-button-sleep:hover {
-    background-color: var(--dark-sage);
-    color: var(--butter);
 }
 
-/* Keep the active state dark sage on hover */
-.wake-lock-button-awake:hover {
-    background-color: var(--butter);
+/* Keep Cook Mode button dark sage while active, including hover */
+.wake-lock-button-awake:hover:not(:disabled) {
+    background-color: var(--dark-sage);
+    color: var(--butter);
 }
 
 .cook-mode-icon {
@@ -545,141 +594,68 @@ button:disabled {
     line-height: 1;
 }
 
-.edit-button {
-    background-color: #ffffff;
-    color: white;
-    padding: 3px;
-    border: none;
+/* ---------- Status and feedback ---------- */
+
+.error-message,
+.status-message {
+    padding: 15px;
+    margin-bottom: 20px;
     border-radius: 4px;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s;
-}
-
-.edit-button:hover:not(:disabled) {
-    background-color: #2980b9;
-}
-
-.edit-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-}
-
-.add-button {
-    background-color: var(--butter);
-    color: var(--dark-sage);
-    width: 160px;
-    font-weight: 600;
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 999px;
-    padding: 5px;
-    margin-top: 20px;
-    border: none;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s;
-}
-
-.add-button:hover:not(:disabled) {
-    background-color: var(--dark-sage);
-    color: var(--butter);
-}
-
-.add-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
-}
-
-.save-button {
-    background-color: var(--butter);
-    color: var(--dark-sage);
-    width: 150px;
-    font-weight: 600;
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 999px;
-    padding: 5px;
-    margin-top: 20px;
-    border: none;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s;
-}
-
-.save-button:hover:not(:disabled) {
-    background-color: var(--dark-sage);
-    color: var(--butter);
-}
-
-.save-button:disabled {
-    background-color: #bdc3c7;
-    cursor: not-allowed;
 }
 
 .error-message {
     background-color: #e74c3c;
-    color: white;
-    padding: 15px;
-    border-radius: 4px;
-    margin-bottom: 20px;
+    color: var(--white);
 }
 
 .status-message {
     background-color: #99fa96;
-    color: rgb(0, 0, 0);
-    padding: 15px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-}
-.loading {
-    text-align: center;
-    font-size: 1.2em;
-    color: #7f8c8d;
+    color: var(--black);
 }
 
+.loading {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 1.2em;
+}
+
+/* ---------- Recipe list and cards ---------- */
+
 .recipes-section h2 {
-    color: #2c3e50;
     margin-bottom: 20px;
+    color: var(--text-heading);
 }
 
 .recipes-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 5px;
     width: 100%;
-    box-sizing: border-box;
 }
 
 .recipe-card {
     display: flex;
-    width: 100%;
-    /* max-width: 1250px; */
-    min-width: 0;
     flex-direction: row;
     align-items: center;
     gap: 1rem;
-    background: rgb(253, 253, 253);
-    padding: 0px;
-    padding-left: 10px;
-    margin:
-        5px,
-        0px,
-        5px 0px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 0 10px;
+    /* margin: 5px 0; */
+    background: #fdfdfd;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     transition:
-        transform 0.2s,
-        box-shadow 0.2s;
-}
-.recipe-card:hover {
-    /* transform: translateY(-4px); */
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-    background: var(--sage);
-    color: var(--black);
+        box-shadow 0.2s,
+        background-color 0.2s;
 }
 
-/* Allow text blocks to shrink properly */
+.recipe-card:hover {
+    background: var(--sage);
+    color: var(--black);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
 .recipe-header,
 .recipe-category,
 .recipe-source {
@@ -689,58 +665,43 @@ button:disabled {
 
 .recipe-header {
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
+    justify-content: space-between;
     margin-bottom: 5px;
 }
 
 .recipe-header h3 {
-    margin: 0;
-    color: #2c3e50;
     flex: 1;
-}
-.recipe-actions {
-    display: flex;
-    margin-left: auto;
-    margin-right: 5px;
-    gap: 8px;
-    align-items: center;
+    margin: 0;
+    color: var(--text-heading);
 }
 
-.edit-btn {
+.recipe-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 5px;
+    margin-left: auto;
+}
+
+.edit-btn,
+.delete-btn {
     width: 20px;
+    padding: 0;
     background: none;
     border: none;
     font-size: 1em;
     cursor: pointer;
-    padding: 0;
-}
-
-.edit-btn:hover {
-    transform: scale(1.2);
-    background-color: rgb(1, 250, 1);
 }
 
 .edit-btn:hover:not(:disabled) {
-    background-color: rgb(1, 250, 1);
-}
-
-.delete-btn {
-    width: 20px;
-    background: none;
-    border: none;
-    font-size: 1em;
-    cursor: pointer;
-    padding: 0;
-}
-
-.delete-btn:hover {
+    background-color: #01fa01;
     transform: scale(1.2);
-    background: rgb(0, 255, 0);
 }
 
 .delete-btn:hover:not(:disabled) {
-    background-color: rgb(255, 0, 0);
+    background-color: #ff0000;
+    transform: scale(1.2);
 }
 
 .tooltip {
@@ -749,67 +710,58 @@ button:disabled {
 }
 
 .tooltip-text {
-    /* visibility: hidden; */
-    opacity: 0;
     position: absolute;
     bottom: 125%;
-    /* above the icon */
     left: 50%;
-    transform: translateX(-50%);
-    background-color: #ff0404;
-    color: #fff;
+    z-index: 10;
     padding: 4px 8px;
+    background-color: #ff0404;
+    color: var(--white);
     border-radius: 4px;
     white-space: nowrap;
-    transition: opacity 0.01s ease;
     font-size: 0.75rem;
-    z-index: 10;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.01s ease;
 }
 
 .tooltip:hover .tooltip-text {
     visibility: visible;
     opacity: 1;
-    background-color: #ff0404;
-    color: #fff;
 }
 
 .page-btn {
     width: 30px;
     height: 30px;
+    padding: 2px;
     margin: 0 4px;
-    padding: 2px 2px;
     border: none;
     border-radius: 4px;
     cursor: pointer;
 }
+
 .page-nav-btn {
     background-color: var(--sage);
-    /* color: var(--butter); */
-    /* width: 30px;
-    height: 30px;
-    margin: 0 4px;
-    padding: 2px 2px;
-    border: none;
-    border-radius: 4px; */
     cursor: pointer;
 }
+
 .recipe-category {
-    color: #7f8c8d;
-    font-size: 0.9em;
-    margin: 5px 0;
     flex: 3;
+    margin: 5px 0;
+    color: var(--text-muted);
+    font-size: 0.9em;
 }
 
 .recipe-primary-ingredient {
-    color: #7f8c8d;
-    font-size: 0.9em;
     margin: 5px 0;
+    color: var(--text-muted);
+    font-size: 0.9em;
 }
 
 .recipe-source {
     flex: 1.5;
-    font-size: 0.9em;
     margin: 5px 0;
+    font-size: 0.9em;
 }
 
 .recipe-source a {
@@ -821,43 +773,71 @@ button:disabled {
     text-decoration: underline;
 }
 
-.recipe-section {
-    margin-top: 0px;
-    margin-left: 10px;
-    margin-right: 20px;
-    /* width: 100%; */
-    box-sizing: border-box;
-}
-
-.recipe-section h4 {
-    color: #34495e;
-    margin-bottom: 10px;
-    border-bottom: 2px solid #ecf0f1;
-    padding-bottom: 5px;
-}
-
-.recipe-section ul,
-.recipe-section ol {
-    margin: 0;
-    padding-left: 25px;
-}
-
-.recipe-section li {
-    margin: 8px 0;
-    line-height: 1.6;
-}
-
-/* -----------------------------
-   Responsive design
------------------------------- */
+/* ---------- Responsive layouts ---------- */
 
 @media (max-width: 768px) {
-    .recipes-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .App-header h1 {
         font-size: 1.8em;
+    }
+
+    .container {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .left,
+    .right {
+        max-width: 100%;
+    }
+
+    .header-content {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .recipe-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .recipe-category,
+    .recipe-source {
+        height: auto;
+        white-space: normal;
+    }
+
+    .recipe-actions {
+        justify-content: center;
+        gap: 16px;
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .recipe-actions button {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 680px) {
+    .container-login {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .login-logo {
+        max-width: 100%;
+    }
+
+    .login-logo img {
+        max-width: 220px;
+    }
+
+    .login-form {
+        max-width: 100%;
     }
 }
 
@@ -875,11 +855,21 @@ button:disabled {
     .add-recipe-header {
         align-items: flex-start;
     }
+
+    .recipe-detail {
+        padding: 20px 16px 40px;
+    }
+
+    .recipe-detail-spacer {
+        margin-left: 10px;
+    }
+
+    .recipe-detail-actions {
+        width: 100%;
+    }
 }
 
-/* -----------------------------
-   Print styles
------------------------------- */
+/* ---------- Print ---------- */
 
 @media print {
     body {
@@ -902,10 +892,11 @@ button:disabled {
     }
 
     h2 {
+        margin: 0 0 0.05cm;
         font-size: 14pt;
-        margin: 0 0 0.05cm 0;
     }
 
+    .recipe-detail-actions,
     .recipe-detail button,
     .recipe-detail a[href="/recipes"],
     header,
@@ -914,79 +905,20 @@ button:disabled {
     .no-print {
         display: none !important;
     }
-}
 
-/* -----------------------------
-   Mobile login layout
------------------------------- */
-
-@media (max-width: 680px) {
-    .container-login {
-        flex-direction: column;
-        gap: 10px;
+    .recipe-detail.cook-mode .recipe-ingredients li,
+    .recipe-detail.cook-mode .recipe-directions li {
+        display: list-item;
+        list-style: revert;
+        font-size: inherit;
     }
 
-    .login-logo img {
-        max-width: 220px;
-    }
-}
-
-/* -----------------------------
-   Mobile container layout
------------------------------- */
-
-@media (max-width: 768px) {
-    .container {
-        flex-direction: column;
-        padding: 16px;
+    .cook-mode-checkbox {
+        display: none;
     }
 
-    .left,
-    .right {
-        max-width: 100%;
-    }
-}
-
-/* -----------------------------
-   Mobile header layout
------------------------------- */
-
-@media (max-width: 768px) {
-    .header-content {
-        flex-direction: column;
-        gap: 12px;
-        align-items: center;
-    }
-}
-
-/* -----------------------------
-   Mobile recipe card layout
------------------------------- */
-
-@media (max-width: 768px) {
-    .recipe-card {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-
-    .recipe-category,
-    .recipe-source {
-        white-space: normal;
-        height: auto;
-    }
-
-    .recipe-actions {
-        margin-top: auto;
-        display: flex;
-        justify-content: center;
-        gap: 16px;
-        padding-top: 12px;
-        border-top: 1px solid #eee;
-    }
-
-    .recipe-actions button {
-        width: 44px;
-        height: 44px;
+    .recipe-item-completed .recipe-item-text {
+        text-decoration: none;
+        opacity: 1;
     }
 }

@@ -1,87 +1,151 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react';
+
 import { Link, useParams } from 'react-router-dom';
 import api from "../api/axios";
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+const API_URL =
+  process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 function RecipeDetail() {
-  const { id } = useParams(); // Get recipe ID from URL
+  const { id } = useParams();
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  // Cook Mode and checklist progress
+  const [isCookMode, setIsCookMode] = useState(false);
+  const [checkedIngredients, setCheckedIngredients] = useState({});
+  const [checkedSteps, setCheckedSteps] = useState({});
+
+  // Screen Wake Lock
   const [isAwake, setIsAwake] = useState(false);
   const wakeLockRef = useRef(null);
 
+  // Fetch recipe
   useEffect(() => {
     const fetchRecipe = async () => {
+      setLoading(true);
+      setError('');
+      setRecipe(null);
+
       try {
-        const response = await api.get(`${API_URL}/api/recipe/${id}`);
+        const response = await api.get(
+          `${API_URL}/api/recipe/${id}`
+        );
+
         setRecipe(response.data);
       } catch (err) {
         setError('Failed to load recipe');
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
 
     fetchRecipe();
   }, [id]);
 
-  // Simple print handler
+  // Print recipe
   const handlePrint = () => {
     window.print();
-  };  
+  };
 
-  // Request the screen wake lock
+  // Request screen wake lock
   const enableWakeLock = useCallback(async () => {
-    if (!("wakeLock" in navigator)) {
-      alert("Screen wake lock is not supported by this browser.");
+    if (!('wakeLock' in navigator)) {
+      setIsAwake(false);
+      return;
+    }
+
+    // Avoid requesting multiple wake locks
+    if (wakeLockRef.current) {
       return;
     }
 
     try {
-      const wakeLock = await navigator.wakeLock.request("screen");
+      const wakeLock = await navigator.wakeLock.request('screen');
 
       wakeLockRef.current = wakeLock;
       setIsAwake(true);
 
-      wakeLock.addEventListener("release", () => {
-        wakeLockRef.current = null;
+      wakeLock.addEventListener('release', () => {
+        if (wakeLockRef.current === wakeLock) {
+          wakeLockRef.current = null;
+        }
+
         setIsAwake(false);
       });
 
     } catch (err) {
-      console.error("Unable to keep screen awake:", err);
+      console.error('Unable to keep screen awake:', err);
       setIsAwake(false);
     }
   }, []);
 
-  // Release the screen wake lock
+  // Release screen wake lock
   const disableWakeLock = useCallback(async () => {
-    if (wakeLockRef.current) {
-      await wakeLockRef.current.release();
-      wakeLockRef.current = null;
-    }
+    const wakeLock = wakeLockRef.current;
 
+    wakeLockRef.current = null;
     setIsAwake(false);
+
+    if (wakeLock) {
+      try {
+        await wakeLock.release();
+      } catch (err) {
+        console.error('Unable to release screen wake lock:', err);
+      }
+    }
   }, []);
 
-  // Toggle wake lock
-  const toggleWakeLock = () => {
-    if (isAwake) {
-      disableWakeLock();
+  // Toggle Cook Mode
+  const toggleCookMode = async () => {
+    if (isCookMode) {
+      // Turn Cook Mode off
+      setIsCookMode(false);
+
+      // Clear checklist progress
+      setCheckedIngredients({});
+      setCheckedSteps({});
+
+      await disableWakeLock();
+
     } else {
-      enableWakeLock();
+      // Turn Cook Mode on
+      setIsCookMode(true);
+
+      // Request screen to stay awake
+      await enableWakeLock();
     }
   };
 
+  // Toggle ingredient checkbox
+  const toggleIngredient = (index) => {
+    setCheckedIngredients(prev => ({
+      ...prev,
+      [index]: !prev[index]
+    }));
+  };
 
+  // Toggle direction step checkbox
+  const toggleStep = (stepNumber) => {
+    setCheckedSteps(prev => ({
+      ...prev,
+      [stepNumber]: !prev[stepNumber]
+    }));
+  };
 
-  // Reacquire the wake lock when the page becomes visible
+  // Reacquire wake lock when returning to the page
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (
-        document.visibilityState === "visible" &&
-        isAwake &&
+        document.visibilityState === 'visible' &&
+        isCookMode &&
         !wakeLockRef.current
       ) {
         enableWakeLock();
@@ -89,19 +153,19 @@ function RecipeDetail() {
     };
 
     document.addEventListener(
-      "visibilitychange",
+      'visibilitychange',
       handleVisibilityChange
     );
 
     return () => {
       document.removeEventListener(
-        "visibilitychange",
+        'visibilitychange',
         handleVisibilityChange
       );
     };
-  }, [isAwake, enableWakeLock]);
+  }, [isCookMode, enableWakeLock]);
 
-  // Release the wake lock when the component unmounts
+  // Release wake lock when leaving the page
   useEffect(() => {
     return () => {
       if (wakeLockRef.current) {
@@ -111,66 +175,65 @@ function RecipeDetail() {
     };
   }, []);
 
-
-
-
+  // Loading and error states
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
   if (!recipe) return <p>Recipe not found</p>;
 
-const formattedDate = new Date(recipe.created_at).toLocaleString("en-US", { 
-    year: "numeric", 
-    month: "long", 
-    day: "numeric", 
-    hour: "2-digit", 
-    minute: "2-digit", 
-    hour12: true });
+  const ingredients = recipe.ingredients || [];
+  const directions = recipe.directions || [];
+  const comments = recipe.comments || [];
 
+  const formattedDate = recipe.created_at
+    ? new Date(recipe.created_at).toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      })
+    : '';
 
   return (
-    <div className="recipe-detail">
-      {/* Header with title and print button */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: '1.5rem',
-        flexWrap: 'wrap',
-        gap: '1rem'
-      }}>
-        <h2 style={{ margin: 0 }}>{recipe.title}</h2>
-        {/* Group the status and buttons together */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            flexWrap: 'wrap'
-          }}
-        >
-          <p style={{ margin: 0 }}>Cook Mode:</p>
+    <div
+      className={`recipe-detail ${
+        isCookMode ? 'cook-mode' : ''
+      }`}
+    >
+      {/* Recipe Header */}
+      <div className="recipe-detail-header">
+        <h2>{recipe.title}</h2>
 
-          {/* Keep Screen Awake Button */}
+        <div className="recipe-detail-actions">
+
+          {/* Cook Mode Button */}
+          <strong>Cook Mode:</strong>
           <button
-            onClick={toggleWakeLock}
-            title={isAwake ? "Allow screen to sleep" : "Keep screen awake"}
-            className={`wake-lock-button-${isAwake ? "awake" : "sleeple"}`}
+            type="button"
+            onClick={toggleCookMode}
+            title={
+              isCookMode
+                ? 'Turn Cook Mode off'
+                : 'Start Cook Mode'
+            }
+            aria-pressed={isCookMode}
+            className={`wake-lock-button ${
+              isCookMode
+                ? 'wake-lock-button-awake'
+                : 'wake-lock-button-sleep'
+            }`}
           >
-              {isAwake ? (
-                <>
-                  <span className="cook-mode-icon">🍽️</span>
-                  Cook
-                </>
-              ) : (
-                <>
-                  <span className="cook-mode-icon">🌙</span>
-                  Sleep
-                </>
-              )}
+            <span className="cook-mode-icon">
+              {isCookMode ? '🍽️':'🌙' }
+            </span>
+
+            {isCookMode ? 'On' : 'Off'}
           </button>
 
           {/* Print Button */}
           <button
+            type="button"
             onClick={handlePrint}
             title="Print this recipe"
             className="print-button"
@@ -180,75 +243,155 @@ const formattedDate = new Date(recipe.created_at).toLocaleString("en-US", {
         </div>
       </div>
 
-
-      <p className='detail-p'>
+      {/* Recipe Information */}
+      <p className="detail-p">
         <strong>Course:</strong> {recipe.course}
-        <span style={{ marginLeft: "25px" }}></span>
-        <strong>Primary Ingredient:</strong> {recipe.primary_ingredient}
-        <span style={{ marginLeft: "25px" }}></span>
+        <span className="recipe-detail-spacer" />
+
+        <strong>Primary Ingredient:</strong>{' '}
+        {recipe.primary_ingredient}
+        <span className="recipe-detail-spacer" />
+
         <strong>Cuisine:</strong> {recipe.cuisine}
       </p>
 
-      <p className='detail-p'>
+      <p className="detail-p">
         <strong>Prep Time:</strong> {recipe.prep_time} minutes
-        <span style={{ marginLeft: "25px" }}></span>
-        <strong>Cook Time:</strong> {recipe.cook_time} minutes
-        <span style={{ marginLeft: "25px" }}></span>
-        <strong>Total Time:</strong> {recipe.total_time} minutes
-        <span style={{ marginLeft: "25px" }}></span>
-        <strong>Servings:</strong> {recipe.servings}
-        <span style={{ marginLeft: "25px" }}></span>
-      </p>      
+        <span className="recipe-detail-spacer" />
 
+        <strong>Cook Time:</strong> {recipe.cook_time} minutes
+        <span className="recipe-detail-spacer" />
+
+        <strong>Total Time:</strong> {recipe.total_time} minutes
+        <span className="recipe-detail-spacer" />
+
+        <strong>Servings:</strong> {recipe.servings}
+      </p>
+
+      {/* Recipe Source */}
       {recipe.recipe_source && (
-        <p className='detail-p'>
+        <p className="detail-p">
           <strong>Source:</strong>{' '}
+
           {recipe.is_url === "1" ? (
             recipe.recipe_source
           ) : (
-            <a href={recipe.recipe_source} target="_blank" rel="noopener noreferrer">
+            <a
+              href={recipe.recipe_source}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View URL
             </a>
           )}
-          <span style={{ marginLeft: "25px" }}></span>
+
+          <span className="recipe-detail-spacer" />
+
           <strong>Imported On:</strong> {formattedDate}
         </p>
       )}
 
-      <div>
+      {/* Ingredients */}
+      <section className="recipe-section">
         <h3>Ingredients</h3>
-        <ul>
-          {recipe.ingredients.map((ing, idx) => (
-            <li key={idx}>
-              {ing.quantity && `${ing.quantity} `}
-              {ing.unit && `${ing.unit} `}
-              {ing.ingredient}
+
+        <ul className="recipe-ingredients">
+          {ingredients.map((ing, idx) => {
+            const isChecked = !!checkedIngredients[idx];
+
+            return (
+              <li
+                key={idx}
+                className={
+                  isCookMode && isChecked
+                    ? 'recipe-item-completed'
+                    : ''
+                }
+              >
+                {isCookMode && (
+                  <input
+                    type="checkbox"
+                    className="cook-mode-checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleIngredient(idx)}
+                    aria-label={`Mark ingredient ${
+                      ing.ingredient
+                    } as ${
+                      isChecked ? 'not completed' : 'completed'
+                    }`}
+                  />
+                )}
+
+                <span className="recipe-item-text">
+                  {ing.quantity && `${ing.quantity} `}
+                  {ing.unit && `${ing.unit} `}
+                  {ing.ingredient}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Directions */}
+      <section className="recipe-section directions-section">
+        <h3>Directions</h3>
+
+        <ol className="recipe-directions">
+          {directions.map((dir, idx) => {
+            const stepKey = dir.step_number ?? idx;
+            const isChecked = !!checkedSteps[stepKey];
+
+            return (
+              <li
+                key={stepKey}
+                className={
+                  isCookMode && isChecked
+                    ? 'recipe-item-completed'
+                    : ''
+                }
+              >
+                {isCookMode && (
+                  <input
+                    type="checkbox"
+                    className="cook-mode-checkbox"
+                    checked={isChecked}
+                    onChange={() => toggleStep(stepKey)}
+                    aria-label={`Mark step ${
+                      dir.step_number ?? idx + 1
+                    } as ${
+                      isChecked ? 'not completed' : 'completed'
+                    }`}
+                  />
+                )}
+
+                <span className="recipe-item-text">
+                  {dir.instruction}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* Comments */}
+      <section className="recipe-section comments-section">
+        <h3>Comments</h3>
+
+        <ol>
+          {comments.map(comment => (
+            <li key={comment.id}>
+              {comment.comments}
             </li>
           ))}
-        </ul>
-      </div>
-
-      <div>
-        <h3>Directions</h3>
-        <ol>
-          {recipe.directions.map(dir => (
-            <li key={dir.step_number}>{dir.instruction}</li>
-          ))}
         </ol>
-      </div>
+      </section>
 
-      <div>
-        <h3>Comments</h3>
-        <ol>
-          {recipe.comments.map(comment => (
-            <li key={comment.id}>{comment.comments}</li>
-          ))}
-        </ol>
-      </div>
-      <p>
-        <hr />
-      </p>
-      <Link to="/recipes">← Back to Recipes</Link>
+      <hr />
+
+      <Link to="/recipes">
+        ← Back to Recipes
+      </Link>
     </div>
   );
 }
