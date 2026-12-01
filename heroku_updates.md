@@ -41,6 +41,7 @@ UPDATES TO THE BACKEND
 - git branch
 - git add .
 - git commit -m "Comment"
+- merge into main
 - new bash script for heroku login and auth:
     - run it by typing: heroku-login
         - heroku login (email/Heroku4Me123Doll2026)
@@ -65,6 +66,7 @@ UPDATES TO THE FRONEND
 - git branch
 - git add .
 - git commit -m "Comment"
+- merge into main
 - new bash script for heroku login and auth:
     - run it by typing: heroku-login
         - heroku login (email/Heroku4Me123Doll2026)
